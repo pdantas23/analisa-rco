@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
+/*
+ * Identidade do Analisa (manual da marca, página 4). Só estas cores; os neutros são
+ * derivados com leve viés para o azul. Tudo é declarado aqui uma vez e usado por token.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta oficial */
+  --marinho: #0c0c96; /* azul marinho (azul atual) */
+  --azul: #0059ad; /* azul novo: base */
+  --verde: #1db379; /* verde atual: acento */
+  --menta: #3bffb4; /* verde novo: acento sobre azul */
+  --vermelho: #ed1541; /* só pontuação (a gota) */
+  --branco: #ffffff;
+
+  /* Neutros derivados (viés azul) */
+  --tinta: #0b1640;
+  --tinta-2: #4b587c;
+  --tinta-3: #7a86a6;
+  --linha: #dce3f0;
+  --fundo: #f4f7fc;
+  --azul-suave: #e8f0fa;
+  --verde-suave: #e3f7ee;
+  --vermelho-suave: #fde8ec;
+
+  /* Forma */
+  --raio: 20px;
+  --raio-md: 14px;
+  --raio-sm: 10px;
+  --sombra: 0 1px 2px rgb(12 12 150 / 0.06), 0 12px 32px -16px rgb(12 12 150 / 0.22);
+  --sombra-forte: 0 2px 4px rgb(12 12 150 / 0.08), 0 24px 48px -20px rgb(12 12 150 / 0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-marinho: var(--marinho);
+  --color-azul: var(--azul);
+  --color-verde: var(--verde);
+  --color-menta: var(--menta);
+  --color-vermelho: var(--vermelho);
+  --color-branco: var(--branco);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-tinta-3: var(--tinta-3);
+  --color-linha: var(--linha);
+  --color-fundo: var(--fundo);
+  --color-azul-suave: var(--azul-suave);
+  --color-verde-suave: var(--verde-suave);
+  --color-vermelho-suave: var(--vermelho-suave);
+  --radius-marca: var(--raio);
+  --radius-marca-md: var(--raio-md);
+  --radius-marca-sm: var(--raio-sm);
+  --shadow-marca: var(--sombra);
+  --shadow-marca-forte: var(--sombra-forte);
+  /* PROVISÓRIA: Plus Jakarta Sans no lugar de Pacaembu/Setar (sem licença web). Trocar só aqui. */
+  --font-marca: var(--fonte-marca), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--branco);
+  color: var(--tinta);
+  font-family: var(--font-marca);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 3px solid var(--menta);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Botões e campos com o mesmo desenho no site e no painel. */
+  .botao {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--raio-md);
+    padding: 0 22px;
+    font-weight: 700;
+    font-size: 15px;
+    background: var(--azul);
+    color: var(--branco);
+    transition: background 0.15s, transform 0.15s;
+  }
+  .botao:hover:not(:disabled) {
+    background: var(--marinho);
+  }
+  .botao:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .botao:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .botao-claro {
+    background: var(--branco);
+    color: var(--azul);
+    box-shadow: inset 0 0 0 1.5px var(--linha);
+  }
+  .botao-claro:hover:not(:disabled) {
+    background: var(--azul-suave);
+  }
+  .botao-verde {
+    background: var(--verde);
+  }
+  .botao-verde:hover:not(:disabled) {
+    background: #17a06b;
+  }
+  .botao-pequeno {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: var(--raio-sm);
+  }
+  .campo {
+    width: 100%;
+    min-height: 50px;
+    border-radius: var(--raio-md);
+    border: 1.5px solid var(--linha);
+    background: var(--branco);
+    color: var(--tinta);
+    padding: 0 16px;
+    font-size: 16px; /* 16px evita zoom no iPhone */
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .campo::placeholder {
+    color: var(--tinta-3);
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 4px var(--azul-suave);
+  }
+  .cartao {
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+  }
+  .rotulo {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-2);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

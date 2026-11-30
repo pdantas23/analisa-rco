@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Analisa: captura de leads e painel comercial
 
-## Getting Started
+Página de captura do **Analisa, laboratório e clínica** (Oeiras, PI) e painel comercial do laboratório, num site só. Projeto da RCO Hub.
 
-First, run the development server:
+- **Página pública (`/`)**: oferta, serviços, prova de confiança e formulário de 3 campos (nome, WhatsApp e serviço), com captura de `utm_*`, `gclid` e `fbclid`, proteção contra robô e botão fixo de WhatsApp.
+- **Lead salvo e aviso**: o servidor grava o lead no banco e só depois avisa o WhatsApp do comercial. Falha no aviso não perde o lead: fica na fila e é reenviado (espera crescente, até 8 tentativas), e aparece para a RCO no painel.
+- **Painel (`/painel`)**: login (acessos criados pela RCO), pipeline com 5 etapas fixas (Novo, Em contato, Agendado, Compareceu, Perdido), registro de tentativas, motivo de perda, destaque para lead parado em Novo há mais de 1 dia útil, e dashboard com 6 indicadores calculados no servidor.
+
+## Rodar no computador
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://127.0.0.1:3600
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sem `SUPABASE_URL` no ambiente, roda em **modo local**: leads de exemplo de Oeiras e região em `.local/` (fora do git), login de desenvolvimento mostrado na tela `/painel/entrar` e aviso de WhatsApp só no log. Para recomeçar os dados de exemplo, apague a pasta `.local/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Testes: `npm test` · tipos: `npm run typecheck`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Produção (EasyPanel da vps-apps)
 
-## Learn More
+1. Aplicar `supabase/migrations/001_analisa.sql` no Supabase `sb` (sufixo `_analisa`, só objetos novos, RLS ligada sem policy, funções só para `service_role`). O roteiro de ensaio com rollback está em `supabase/ensaio/`.
+2. Variáveis de ambiente: ver `.env.example`.
+3. Criar os acessos: `node --env-file=.env.local scripts/criar-acesso.mjs email "Nome" laboratorio` (ou `rco`). A senha provisória aparece uma vez no terminal.
+4. Número do comercial que recebe o aviso (sem mexer em código):
+   ```sql
+   update config_analisa set valor = '5589999999999', atualizado_em = now() where chave = 'numero_comercial';
+   ```
+   Enquanto ele estiver vazio, os avisos esperam na fila sem gastar tentativa.
+5. Build com o `Dockerfile` (saída `standalone`).
 
-To learn more about Next.js, take a look at the following resources:
+## O que ainda é provisório
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tudo marcado em `src/lib/conteudo.ts` (`CONTEUDO_PROVISORIO`) e com o selo "Provisório" nas telas fora de produção:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- texto da oferta, lista de serviços do formulário e motivos de perda (vêm do Luis com a Emilianna);
+- fotos da equipe;
+- número do botão de WhatsApp (`NEXT_PUBLIC_WHATSAPP_BOTAO`);
+- **fonte**: Plus Jakarta Sans no lugar de Pacaembu e Setar (comerciais, sem licença web). Trocar só no token `--font-marca` (`globals.css`) e em `layout.tsx`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A identidade visual (cores, logos e símbolo) é a oficial do manual da marca. A cor só aparece por token (`globals.css`).
