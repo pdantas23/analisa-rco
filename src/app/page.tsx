@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { ArrowDown, BadgeCheck, MapPin } from "lucide-react";
+import { ArrowRight, Building2, MapPin, Phone, History, Microscope } from "lucide-react";
 import fachada from "@/assets/fachada.jpg";
+import { CartaoVivo } from "@/components/lp/cartao-vivo";
+import { FotoParallax } from "@/components/lp/foto-parallax";
 import { Formulario } from "@/components/lp/formulario";
-import { Bolhas, Gota, IconeWhatsapp, Provisorio, Sinal } from "@/components/marca";
-import { CONFIANCA, NOME_COMPLETO, OFERTA, POSTOS_DE_COLETA, SERVICOS_DESTAQUE } from "@/lib/conteudo";
+import { Bolhas, Gota, IconeInstagram, IconeWhatsapp, Sinal } from "@/components/marca";
+import { CONFIANCA, ENDERECO, INSTAGRAM, NOME_COMPLETO, OFERTA, SERVICOS_DESTAQUE, TELEFONE } from "@/lib/conteudo";
 import { linkWhatsapp } from "@/lib/telefone";
 
 /** Botão de WhatsApp: número do atendimento ainda não definido (PROVISÓRIO, vem do Luis). */
@@ -11,32 +13,41 @@ const NUMERO_BOTAO = process.env.NEXT_PUBLIC_WHATSAPP_BOTAO ?? "";
 const LINK_WHATSAPP = NUMERO_BOTAO ? linkWhatsapp(NUMERO_BOTAO, "Olá! Vim pelo site e gostaria de atendimento.") : null;
 
 const ICONES = [Gota, Bolhas, Sinal];
+const ICONES_CONFIANCA = [History, Building2, Microscope];
 
 export default function Pagina() {
   return (
     <>
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-11 w-auto sm:h-12" />
-        <a href="#formulario" className="botao botao-pequeno hidden sm:inline-flex">
-          {OFERTA.chamada}
-        </a>
+      <header className="bg-azul">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/marca/logo-sobre-azul.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-11 w-auto sm:h-12" />
+          <a href="#formulario" className="botao botao-claro botao-pequeno shrink-0">
+            {OFERTA.chamada}
+          </a>
+        </div>
       </header>
 
       <main>
         {/* Hero: oferta + foto da sede */}
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-4 sm:px-6 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pb-20 md:pt-10">
-          <div className="flex flex-col items-start gap-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-azul-suave px-3 py-1.5 text-sm font-semibold text-azul">
-              <span className="size-2 rounded-full bg-verde" aria-hidden /> Oeiras (PI), desde 1999
-            </span>
-            <h1 className="text-[clamp(2rem,5.2vw,3.5rem)] font-extrabold leading-[1.05] text-marinho">
-              {OFERTA.titulo} <Provisorio texto="Texto provisório" />
+        <div className="relative overflow-hidden bg-gradient-to-b from-branco via-azul-suave/60 to-fundo">
+          {/* Fundo do hero: brilhos suaves nas cores da marca, malha de pontos e formas do padrão gráfico */}
+          <div className="pointer-events-none absolute inset-0" aria-hidden>
+            <div className="absolute -left-40 -top-40 size-[520px] rounded-full bg-[radial-gradient(circle,rgb(0_89_173/0.16),transparent_65%)]" />
+            <div className="absolute -right-32 top-1/3 size-[560px] rounded-full bg-[radial-gradient(circle,rgb(29_179_121/0.14),transparent_65%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(rgb(0_89_173/0.13)_1.2px,transparent_1.2px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_40%,black,transparent)]" />
+            <Bolhas className="absolute -left-10 bottom-6 hidden size-40 text-azul/[0.06] md:block" />
+            <Gota className="absolute right-[8%] top-6 hidden size-24 text-verde/[0.10] md:block" />
+          </div>
+        <section className="relative mx-auto grid max-w-7xl items-center gap-20 px-4 pb-14 pt-14 sm:px-6 md:grid-cols-[1fr_1.15fr] md:gap-16 md:pb-20 md:pt-20">
+          <div className="flex flex-col items-center gap-6 text-center">
+            <h1 className="text-[clamp(2rem,5.2vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-azul">
+              {OFERTA.titulo}
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-tinta-2">{OFERTA.subtitulo}</p>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a href="#formulario" className="botao min-h-14 px-7 text-base">
-                {OFERTA.chamada} <ArrowDown className="size-5" aria-hidden />
+            <p className="text-lg leading-relaxed text-tinta-2">{OFERTA.subtitulo}</p>
+            <div className="flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+              <a href="#formulario" className="botao botao-brilho min-h-14 px-7 text-base">
+                {OFERTA.chamada}
               </a>
               {LINK_WHATSAPP && (
                 <a href={LINK_WHATSAPP} target="_blank" rel="noopener" className="botao botao-claro min-h-14 px-6 text-base">
@@ -44,58 +55,41 @@ export default function Pagina() {
                 </a>
               )}
             </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-tinta-2">
-              {["Calibragem diária", "Controle de qualidade", "4 locais de coleta"].map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <BadgeCheck className="size-4.5 text-verde" aria-hidden /> {t}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[620px]">
-            <Sinal className="absolute -left-5 -top-5 z-10 size-14 text-verde sm:-left-7 sm:-top-7 sm:size-16" />
-            <div className="relative aspect-[1245/881] overflow-hidden rounded-[28px] shadow-marca-forte">
+          <div className="relative mx-auto w-full">
+            <Sinal className="absolute -left-3 -top-12 z-10 size-10 text-verde md:-left-[38px] md:-top-[38px] md:size-12" />
+            <div className="relative aspect-[1245/881] overflow-hidden rounded-[28px] border-[6px] border-verde shadow-marca-forte">
               <Image
                 src={fachada}
-                alt="Fachada da sede do Analisa em Oeiras, com o logo na parede de pastilhas verdes"
+                alt="Fachada da sede da Analisa em Oeiras, com o logo na parede de pastilhas verdes"
                 fill
                 priority
                 placeholder="blur"
-                sizes="(max-width: 768px) 92vw, 620px"
+                sizes="(max-width: 768px) 92vw, 760px"
                 className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-marinho/75 to-transparent" aria-hidden />
-              <p className="absolute bottom-4 left-5 text-sm font-semibold text-branco">Nossa sede própria em Oeiras</p>
-            </div>
-            <div className="cartao absolute -bottom-6 right-4 flex items-center gap-3 px-4 py-3 sm:-right-5">
-              <span className="grid size-10 place-items-center rounded-full bg-verde-suave text-verde">
-                <BadgeCheck className="size-6" aria-hidden />
-              </span>
-              <div className="leading-tight">
-                <p className="text-sm font-bold text-marinho">Equipamentos calibrados</p>
-                <p className="text-xs text-tinta-2">todos os dias, antes do primeiro exame</p>
-              </div>
             </div>
           </div>
         </section>
+        </div>
 
         {/* Serviços em destaque */}
         <section className="bg-fundo py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="rotulo flex items-center gap-2">
-              O que você encontra aqui <Provisorio />
+              O que você encontra aqui
             </p>
-            <h2 className="mt-2 max-w-2xl text-3xl font-extrabold text-marinho sm:text-4xl">Exames e consultas no mesmo lugar, perto de você</h2>
+            <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Exames e consultas no mesmo lugar, perto de você</h2>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {SERVICOS_DESTAQUE.map((s, i) => {
                 const Icone = ICONES[i % ICONES.length];
                 return (
                   <article key={s.titulo} className="cartao flex flex-col gap-3 p-6">
-                    <span className={`grid size-12 place-items-center rounded-marca-md ${i === 0 ? "bg-vermelho-suave text-vermelho" : i === 1 ? "bg-verde-suave text-verde" : "bg-azul-suave text-azul"}`}>
-                      <Icone className="size-6" />
-                    </span>
-                    <h3 className="text-xl font-bold text-marinho">{s.titulo}</h3>
+                    <h3 className="flex items-center gap-3 text-xl font-bold text-marinho">
+                      <Icone className={`size-7 shrink-0 ${i === 0 ? "text-vermelho" : i === 1 ? "text-verde" : "text-azul"}`} />
+                      {s.titulo}
+                    </h3>
                     <p className="leading-relaxed text-tinta-2">{s.texto}</p>
                   </article>
                 );
@@ -104,56 +98,46 @@ export default function Pagina() {
           </div>
         </section>
 
-        {/* Prova de confiança */}
-        <section className="relative overflow-hidden bg-marinho py-16 text-branco md:py-24">
-          <div className="pointer-events-none absolute -right-10 top-8 hidden grid-cols-3 gap-6 opacity-[0.12] md:grid" aria-hidden>
-            {Array.from({ length: 9 }, (_, i) => {
-              const Icone = ICONES[i % 3];
-              return <Icone key={i} className="size-12 text-menta" />;
-            })}
+        {/* Por que a Analisa: foto da sede ao fundo com véu azul, curva branca e cards por cima */}
+        <section className="relative overflow-hidden bg-azul-suave pt-16 md:pt-24">
+          {/* A faixa azul termina antes do fim da seção, escondida pela curva: a borda de baixo
+              da seção é só azul-claro, sem fresta de outra cor na emenda com o formulário. */}
+          <div className="absolute inset-x-0 bottom-16 top-0 overflow-hidden bg-marinho" aria-hidden>
+            <FotoParallax src={fachada} className="opacity-25" />
+            <div className="absolute inset-0 bg-gradient-to-b from-marinho/70 via-marinho/60 to-azul/50" />
           </div>
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="rotulo !text-menta">Por que o Analisa</p>
-            <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">Rigor técnico em cada exame e atendimento de quem conhece você</h2>
-            <div className="mt-10 grid gap-8 sm:grid-cols-3">
-              {CONFIANCA.map((c) => (
-                <div key={c.numero} className="border-l-2 border-menta pl-5">
-                  <p className="text-3xl font-extrabold text-menta">{c.numero}</p>
-                  <p className="mt-2 leading-relaxed text-branco/80">{c.texto}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-14 grid gap-10 md:grid-cols-2">
-              <div>
-                <h3 className="text-lg font-bold">Onde coletar</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {POSTOS_DE_COLETA.map((p) => (
-                    <li key={p} className="inline-flex items-center gap-1.5 rounded-full bg-branco/10 px-3.5 py-2 text-sm font-medium">
-                      <MapPin className="size-4 text-menta" aria-hidden /> {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="flex items-center gap-2 text-lg font-bold">
-                  Nossa equipe <Provisorio texto="Fotos a receber" />
-                </h3>
-                <div className="mt-4 grid grid-cols-3 gap-3">
-                  {["Análises", "Coleta", "Atendimento"].map((t) => (
-                    <div key={t} className="flex aspect-[3/4] flex-col items-center justify-end rounded-marca-md bg-branco/10 p-3 text-center text-xs font-medium text-branco/70">
-                      <Bolhas className="mb-auto mt-6 size-8 text-branco/25" />
-                      {t}
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <div className="absolute -inset-x-[20%] bottom-0 h-44 rounded-t-[50%] bg-azul-suave md:h-56" aria-hidden />
+          <div className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6 md:pb-24">
+            <p className="rotulo !text-menta">Por que a Analisa</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-branco sm:text-4xl">Rigor técnico em cada exame e atendimento de quem conhece você</h2>
+            <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-3 md:gap-8">
+              {CONFIANCA.map((c, i) => {
+                const Icone = ICONES_CONFIANCA[i % ICONES_CONFIANCA.length];
+                return (
+                  <CartaoVivo
+                    key={c.titulo}
+                    className="group relative flex h-full flex-col items-start gap-4 overflow-hidden rounded-marca-md bg-branco p-8 shadow-marca-forte transition duration-200 ease-in-out [@media(hover:none)]:transition-transform hover:bg-azul has-focus-visible:bg-azul data-ativo:bg-azul motion-safe:[@media(hover:hover)]:[div:hover>&]:-translate-y-2 motion-safe:data-ativo:-translate-y-2 motion-safe:has-focus-visible:-translate-y-2"
+                  >
+                    <h3 className="relative z-10 text-xl font-bold text-marinho transition-colors duration-0 delay-100 [@media(hover:none)]:delay-0 group-hover:text-branco group-has-focus-visible:text-branco group-data-ativo:text-branco">{c.titulo}</h3>
+                    <p className="relative z-10 leading-relaxed text-tinta-2 transition-colors duration-0 delay-100 [@media(hover:none)]:delay-0 group-hover:text-branco/85 group-has-focus-visible:text-branco/85 group-data-ativo:text-branco/85">{c.texto}</p>
+                    <a href="#formulario" className="botao botao-claro botao-pequeno relative z-10 mt-auto">
+                      {OFERTA.chamada}
+                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-data-ativo:translate-x-1" aria-hidden />
+                    </a>
+                    <Icone
+                      className="pointer-events-none absolute -bottom-2 -right-2 z-0 size-24 text-azul/[0.07] transition duration-500 ease-out group-hover:text-menta/20 group-data-ativo:text-menta/20 motion-safe:group-hover:-rotate-12 motion-safe:group-hover:scale-110 motion-safe:group-data-ativo:-rotate-12 motion-safe:group-data-ativo:scale-110"
+                      strokeWidth={1}
+                      aria-hidden
+                    />
+                  </CartaoVivo>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Formulário */}
-        <section id="formulario" className="scroll-mt-4 py-16 md:py-24">
+        <section id="formulario" className="scroll-mt-4 bg-azul-suave py-16 md:py-24">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-16">
             <div>
               <p className="rotulo">Atendimento pelo WhatsApp</p>
@@ -174,7 +158,7 @@ export default function Pagina() {
                 ))}
               </ol>
             </div>
-            <div className="cartao relative p-6 sm:p-8">
+            <div className="relative rounded-marca bg-branco p-6 shadow-marca-forte ring-1 ring-linha sm:p-8">
               <Gota className="absolute -top-4 right-8 size-8 text-vermelho" />
               <Formulario linkWhatsapp={LINK_WHATSAPP} />
             </div>
@@ -183,11 +167,29 @@ export default function Pagina() {
       </main>
 
       <footer className="border-t border-linha bg-fundo">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-12 text-center sm:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={130} height={48} className="h-9 w-auto" />
-          <p className="text-sm text-tinta-2">
-            {NOME_COMPLETO} · Oeiras (PI) · Desde 1999
+          <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={130} height={48} className="h-10 w-auto" />
+          <ul className="flex flex-col items-center gap-3">
+            {[
+              { href: ENDERECO.link, icone: <MapPin className="size-5 shrink-0 text-vermelho" aria-hidden />, texto: ENDERECO.texto, fora: true },
+              { href: TELEFONE.link, icone: <Phone className="size-5 shrink-0 text-azul" aria-hidden />, texto: TELEFONE.texto, fora: false },
+              { href: INSTAGRAM.link, icone: <IconeInstagram className="size-5 shrink-0" />, texto: INSTAGRAM.usuario, fora: true },
+            ].map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  {...(l.fora ? { target: "_blank", rel: "noopener" } : {})}
+                  className="inline-flex items-center gap-2 leading-none font-semibold text-marinho transition-colors hover:text-azul"
+                >
+                  {l.icone}
+                  <span className="num">{l.texto}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 border-t border-linha pt-6 text-sm text-tinta-3">
+            © {new Date().getFullYear()} {NOME_COMPLETO}. Todos os direitos reservados.
           </p>
         </div>
       </footer>
@@ -196,7 +198,7 @@ export default function Pagina() {
       <a
         href={LINK_WHATSAPP ?? "#formulario"}
         {...(LINK_WHATSAPP ? { target: "_blank", rel: "noopener" } : {})}
-        aria-label="Falar com o Analisa no WhatsApp"
+        aria-label="Falar com a Analisa no WhatsApp"
         className="fixed bottom-5 right-5 z-50 grid size-16 place-items-center rounded-full bg-verde text-branco shadow-marca-forte transition-transform hover:scale-105"
       >
         <IconeWhatsapp className="size-8" />

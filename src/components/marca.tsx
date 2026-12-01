@@ -1,3 +1,4 @@
+import { useId } from "react";
 /**
  * Elementos do padrão gráfico do manual (página 12): gota, bolhas e sinal.
  * Desenhados em SVG simples para usar como ícones e decoração discreta.
@@ -54,6 +55,26 @@ export function IconeWhatsapp({ className }: { className?: string }) {
         fill="currentColor"
         d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.4-.9 2.2 0 .9.4 1.8 1 2.6 1 1.4 2.3 2.6 3.9 3.3 1.4.6 2 .7 2.7.6.8-.1 1.6-.7 1.8-1.3.2-.4.2-.9.1-1.1l-.4-.3Z"
       />
+    </svg>
+  );
+}
+
+export function IconeInstagram({ className }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke={`url(#${id})`} strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FEDA75" />
+          <stop offset="0.3" stopColor="#FA7E1E" />
+          <stop offset="0.55" stopColor="#D62976" />
+          <stop offset="0.8" stopColor="#962FBF" />
+          <stop offset="1" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill={`url(#${id})`} />
     </svg>
   );
 }

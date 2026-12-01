@@ -19,6 +19,12 @@ export const CONTEUDO_PROVISORIO = {
 export const MARCA = "Analisa";
 export const NOME_COMPLETO = "Analisa, laboratório e clínica";
 export const CIDADE = "Oeiras (PI)";
+export const ENDERECO = {
+  texto: "Rua Joel Campos, 644, Centro, Oeiras (PI)",
+  link: "https://www.google.com/maps/search/?api=1&query=Analisa+Rua+Joel+Campos+644+Centro+Oeiras+PI",
+};
+export const TELEFONE = { texto: "(89) 3462-1487", link: "tel:+558934621487" };
+export const INSTAGRAM = { usuario: "@analisaoeiras", link: "https://www.instagram.com/analisaoeiras/" };
 
 export const OFERTA = {
   titulo: "Exames e consultas com o cuidado de quem faz isso desde 1999",
@@ -34,9 +40,18 @@ export const SERVICOS_DESTAQUE = [
 ];
 
 export const CONFIANCA = [
-  { numero: "Desde 1999", texto: "Mais de 25 anos cuidando da saúde de Oeiras e região." },
-  { numero: "Sede própria", texto: "Há 13 anos no mesmo endereço, com estrutura ampliada." },
-  { numero: "Calibragem diária", texto: "Equipamentos calibrados todos os dias e controle de qualidade em cada exame." },
+  {
+    titulo: "Mais de 25 anos de tradição",
+    texto: "Desde 1999 cuidando da saúde de Oeiras e região, com o atendimento próximo de quem conhece você e a sua família.",
+  },
+  {
+    titulo: "Sede própria",
+    texto: "Há 13 anos no mesmo endereço, com estrutura ampliada e salas médicas novas para exames e consultas no mesmo lugar.",
+  },
+  {
+    titulo: "Calibragem diária",
+    texto: "Equipamentos calibrados todos os dias, antes do primeiro exame, e controle de qualidade em cada resultado.",
+  },
 ];
 
 export const POSTOS_DE_COLETA = ["Oeiras (sede)", "Colônia do Piauí", "São Francisco do Piauí", "São João da Varjota"];

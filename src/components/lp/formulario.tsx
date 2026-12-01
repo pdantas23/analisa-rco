@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CheckCircle2, LoaderCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import { SERVICOS } from "@/lib/conteudo";
 import { mascararTelefone } from "@/lib/telefone";
-import { IconeWhatsapp, Provisorio } from "../marca";
+import { IconeWhatsapp } from "../marca";
+import { Seletor } from "./seletor";
 
 type Estado = { tipo: "parado" } | { tipo: "enviando" } | { tipo: "ok"; nome: string; whatsapp: string } | { tipo: "erro"; texto: string; campo?: string };
 
@@ -43,6 +44,10 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
       versao_pagina: "v1",
     };
     for (const p of PARAMETROS) if (q.get(p)) corpo[p] = q.get(p)!;
+    if (!corpo.servico) {
+      setEstado({ tipo: "erro", texto: "Escolha o exame ou a consulta que você procura.", campo: "servico" });
+      return;
+    }
 
     enviando.current = true;
     setEstado({ tipo: "enviando" });
@@ -70,7 +75,7 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
         <CheckCircle2 className="size-12 text-verde" aria-hidden />
         <h3 className="text-2xl font-extrabold text-marinho">Recebemos seu contato, {estado.nome}!</h3>
         <p className="text-tinta-2">
-          Em breve a equipe do Analisa chama você no WhatsApp <b className="text-tinta num">{estado.whatsapp}</b> para combinar o melhor horário.
+          Em breve a equipe da Analisa chama você no WhatsApp <b className="text-tinta num">{estado.whatsapp}</b> para combinar o melhor horário.
         </p>
         {linkWhatsapp && (
           <a href={linkWhatsapp} target="_blank" rel="noopener" className="botao botao-claro">
@@ -105,21 +110,17 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
       </label>
       <label className="flex flex-col gap-1.5">
         <span className="flex items-center gap-2 text-sm font-semibold">
-          O que você procura <Provisorio texto="Lista provisória" />
+          O que você procura
         </span>
-        <select name="servico" className="campo appearance-none bg-[length:20px] bg-[right_14px_center] bg-no-repeat pr-11" required defaultValue="" aria-invalid={erroEm("servico")}
-          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230059ad' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}>
-          <option value="" disabled>
-            Escolha um exame ou consulta
-          </option>
-          {SERVICOS.map((g) => (
-            <optgroup key={g.grupo} label={g.grupo}>
-              {g.itens.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
+        <Seletor
+          name="servico"
+          grupos={SERVICOS}
+          placeholder="Escolha um exame ou consulta"
+          invalido={erroEm("servico")}
+          onEscolher={() => {
+            if (erroEm("servico")) setEstado({ tipo: "parado" });
+          }}
+        />
       </label>
 
       {/* Campo escondido contra robô: pessoa não vê nem preenche. */}
@@ -135,9 +136,16 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
         </p>
       )}
 
-      <button className="botao botao-verde mt-1 min-h-14 w-full text-base" disabled={estado.tipo === "enviando"}>
-        {estado.tipo === "enviando" ? <LoaderCircle className="size-5 animate-spin" aria-hidden /> : <IconeWhatsapp className="size-5" />}
-        {estado.tipo === "enviando" ? "Enviando" : "Quero que me chamem no WhatsApp"}
+      <button className="botao botao-destaque mt-1 min-h-14 w-full text-base" disabled={estado.tipo === "enviando"}>
+        {estado.tipo === "enviando" ? (
+          <>
+            <LoaderCircle className="size-5 animate-spin" aria-hidden /> Enviando
+          </>
+        ) : (
+          <>
+            Quero ser atendido <ArrowRight className="seta size-5" aria-hidden />
+          </>
+        )}
       </button>
       <p className="text-center text-xs text-tinta-3">Usamos seus dados só para entrar em contato sobre o seu atendimento.</p>
     </form>

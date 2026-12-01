@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Identidade do Analisa (manual da marca, página 4). Só estas cores; os neutros são
+ * Identidade da Analisa (manual da marca, página 4). Só estas cores; os neutros são
  * derivados com leve viés para o azul. Tudo é declarado aqui uma vez e usado por token.
  */
 :root {
@@ -53,12 +53,14 @@
   --shadow-marca-forte: var(--sombra-forte);
   /* PROVISÓRIA: Plus Jakarta Sans no lugar de Pacaembu/Setar (sem licença web). Trocar só aqui. */
   --font-marca: var(--fonte-marca), system-ui, sans-serif;
+  --font-titulo: var(--fonte-titulo), var(--fonte-marca), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 body {
+  overflow-x: clip; /* nada decorativo pode criar rolagem para o lado no celular */
   background: var(--branco);
   color: var(--tinta);
   font-family: var(--font-marca);
@@ -67,7 +69,8 @@ body {
 h1,
 h2,
 h3 {
-  text-wrap: balance;
+  font-family: var(--font-titulo);
+  text-wrap: pretty; /* só evita palavra sozinha na última linha; não quebra antes da hora */
   letter-spacing: -0.02em;
 }
 .num {
@@ -77,6 +80,10 @@ h3 {
   outline: 3px solid var(--menta);
   outline-offset: 2px;
   border-radius: 6px;
+}
+/* Campo já mostra o foco com a borda azul e o halo claro; sem o contorno verde por fora. */
+.campo:focus-visible {
+  outline: none;
 }
 
 @layer components {
@@ -165,5 +172,95 @@ h3 {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Botão principal do formulário: sobe, ganha sombra, brilho passa e a seta anda. */
+.botao-destaque {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.2s, transform 0.2s ease-out, box-shadow 0.2s;
+}
+.botao-destaque::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.botao-destaque .seta {
+  transition: transform 0.2s ease-out;
+}
+.botao-destaque:hover:not(:disabled) {
+  background: var(--marinho);
+  box-shadow: 0 14px 28px -12px rgb(12 12 150 / 0.55);
+}
+.botao-destaque:hover:not(:disabled) .seta {
+  transform: translateX(4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .botao-destaque:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  .botao-destaque:hover:not(:disabled)::after {
+    transition: transform 0.7s ease-out;
+    transform: translateX(120%);
+  }
+  .botao-destaque:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+/* Botão do hero: um brilho atravessa o botão sozinho, de tempos em tempos. */
+.botao-brilho {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 0 0 0 rgb(77 155 230 / 0);
+}
+.botao-brilho::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .botao-brilho {
+    animation: brilho-halo 3.2s ease-in-out infinite;
+  }
+  .botao-brilho::after {
+    animation: brilho-passa 3.2s ease-in-out infinite;
+  }
+}
+@keyframes brilho-passa {
+  0%,
+  35% {
+    transform: translateX(-130%);
+  }
+  75%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+@keyframes brilho-halo {
+  0%,
+  35%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(77 155 230 / 0);
+  }
+  60% {
+    box-shadow: 0 0 24px 3px rgb(77 155 230 / 0.6);
   }
 }
