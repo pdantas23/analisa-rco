@@ -1,37 +1,20 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { membroAtual } from "@/lib/autenticacao";
-import { modoLocal } from "@/lib/modo";
-import { Abas } from "@/components/painel/abas";
+import { COOKIE_BARRA } from "@/lib/barra";
+import { BarraLateral } from "@/components/painel/barra-lateral";
 
 export const metadata = { title: "Painel comercial | Analisa", robots: { index: false } };
 
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
   const m = await membroAtual();
   if (!m) redirect("/painel/entrar");
+  const expandida = (await cookies()).get(COOKIE_BARRA)?.value !== "0";
   return (
-    <div className="flex min-h-dvh flex-col bg-fundo">
-      {modoLocal() && (
-        <p className="bg-azul-suave px-4 py-1.5 text-center text-xs font-semibold text-azul">
-          Modo local: dados de exemplo, nenhum WhatsApp é enviado
-        </p>
-      )}
-      <header className="sticky top-0 z-30 border-b border-linha bg-branco/95 backdrop-blur">
-        <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marca/logo-cor.svg" alt="Analisa" className="h-9 w-auto" />
-          <Abas />
-          <div className="ml-auto flex items-center gap-3">
-            <div className="hidden text-right leading-tight sm:block">
-              <p className="text-sm font-bold text-tinta">{m.nome}</p>
-              <p className="text-xs text-tinta-2">{m.papel === "rco" ? "RCO" : "Laboratório"}</p>
-            </div>
-            <form action="/api/painel/sair" method="post">
-              <button className="botao botao-claro botao-pequeno">Sair</button>
-            </form>
-          </div>
-        </div>
-      </header>
-      <div className="flex-1">{children}</div>
+    <div className="flex min-h-dvh bg-fundo">
+      <BarraLateral nome={m.nome} papel={m.papel} expandidaInicial={expandida} />
+      {/* No celular o botão de menu fica solto no canto: o conteúdo desce para não ficar por baixo dele. */}
+      <div className="min-w-0 flex-1 pt-14 lg:pt-0">{children}</div>
     </div>
   );
 }

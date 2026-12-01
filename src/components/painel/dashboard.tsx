@@ -5,14 +5,15 @@ import { useRouter } from "next/navigation";
 import { ETAPAS } from "@/lib/conteudo";
 import { origensAgrupadas, PERIODOS, porcentagem, type Indicadores, type Periodo } from "@/lib/indicadores";
 import { duracao } from "@/lib/tempo";
+import { GraficoDias } from "./grafico-dias";
 
 const COR_ETAPA: Record<string, string> = { novo: "bg-azul", em_contato: "bg-marinho", agendado: "bg-verde", compareceu: "bg-menta", perdido: "bg-vermelho" };
 
 function Numero({ titulo, valor, legenda, destaque }: { titulo: string; valor: string; legenda: string; destaque?: boolean }) {
   return (
-    <article className="cartao flex flex-col gap-1 p-5">
+    <article className="cartao flex flex-col gap-0.5 p-4">
       <h2 className="text-sm font-bold text-tinta-2">{titulo}</h2>
-      <p className={`text-4xl font-extrabold num ${destaque ? "text-azul" : "text-marinho"}`}>{valor}</p>
+      <p className={`text-3xl font-extrabold num ${destaque ? "text-azul" : "text-marinho"}`}>{valor}</p>
       <p className="text-sm text-tinta-3">{legenda}</p>
     </article>
   );
@@ -47,7 +48,7 @@ export function Dashboard() {
   const maxOrigem = Math.max(1, ...origens.map((o) => o.leads));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-12 pt-5 sm:px-6">
+    <div className="flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto px-3 pb-3 pt-3 sm:px-4 lg:h-dvh lg:overflow-hidden">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-marinho">Dashboard</h1>
@@ -70,18 +71,18 @@ export function Dashboard() {
 
       {erro && <p role="alert" className="mt-4 rounded-marca-sm bg-vermelho-suave px-4 py-3 text-sm font-medium text-vermelho">{erro}</p>}
 
-      <div className={`mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${i ? "" : "opacity-50"}`} aria-busy={!i}>
+      <div className={`mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ${i ? "" : "opacity-50"}`} aria-busy={!i}>
         <Numero titulo="Leads recebidos" valor={i ? String(i.recebidos) : "-"} legenda="Contatos que chegaram pelo site no período." />
         <Numero titulo="Taxa de contato" valor={i ? porcentagem(i.taxa_contato) : "-"} legenda={i ? `${i.contatados} de ${i.recebidos} receberam ao menos uma tentativa.` : "Leads com tentativa registrada."} destaque />
         <Numero titulo="Taxa de conversão" valor={i ? porcentagem(i.taxa_conversao) : "-"} legenda={i ? `${i.compareceram} de ${i.recebidos} chegaram a comparecer.` : "Leads que compareceram."} destaque />
         <Numero titulo="Tempo até o 1º contato" valor={i ? duracao(i.tempo_primeiro_contato_s) : "-"} legenda="Média entre o lead chegar e a primeira tentativa." />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <article className="cartao p-5">
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <article className="cartao p-4">
           <h2 className="text-sm font-bold text-tinta-2">Leads por etapa hoje</h2>
           <p className="text-sm text-tinta-3">Situação atual de todos os leads, em cada coluna do pipeline.</p>
-          <ul className="mt-4 grid grid-cols-5 gap-2">
+          <ul className="mt-3 grid grid-cols-5 gap-2">
             {ETAPAS.map((e) => (
               <li key={e.id} className="flex flex-col items-center gap-1 rounded-marca-sm bg-fundo px-1 py-3 text-center">
                 <span className={`size-2.5 rounded-full ${COR_ETAPA[e.id]}`} aria-hidden />
@@ -91,11 +92,11 @@ export function Dashboard() {
             ))}
           </ul>
         </article>
-        <article className="cartao p-5">
+        <article className="cartao p-4">
           <h2 className="text-sm font-bold text-tinta-2">Leads por origem</h2>
           <p className="text-sm text-tinta-3">De qual campanha vieram os contatos do período.</p>
           {i && !origens.length && <p className="mt-6 text-sm text-tinta-3">Nenhum lead no período.</p>}
-          <ul className="mt-4 flex flex-col gap-3">
+          <ul className="mt-3 flex flex-col gap-2.5">
             {origens.map((o) => (
               <li key={o.rotulo}>
                 <div className="flex justify-between gap-3 text-sm">
@@ -108,7 +109,11 @@ export function Dashboard() {
               </li>
             ))}
           </ul>
-        </article>
+                </article>
+      </div>
+
+      <div className="mt-3 flex min-h-0 flex-1 flex-col">
+        <GraficoDias periodo={periodo} />
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import { passouUmDiaUtil } from "../dia-util";
 import type { Banco, LeadLocal } from "./local";
 
 /**
- * Dados de exemplo do MODO LOCAL: leads de Oeiras e região (DDD 89) nos últimos 45 dias,
+ * Dados de exemplo do MODO LOCAL: leads de Oeiras e região (DDD 89) nos últimos 60 dias (mais ~9 de hoje),
  * espalhados pelas 5 etapas, com tentativas, origens Meta/Google e alguns sem campanha.
  * Semente fixa: os mesmos dados toda vez que o arquivo .local é recriado.
  */
@@ -32,6 +32,8 @@ const SOBRENOMES = ["Sousa", "Rocha", "Moura", "Carvalho", "Ibiapina", "Barros",
 const NOTAS = ["Não atendeu", "Pediu para chamar à tarde", "Mensagem enviada", "Vai confirmar com a família", "Perguntou sobre o preparo do exame", null, null];
 const MOTIVOS = ["nao_respondeu", "fez_em_outro_lugar", "desistiu", "numero_errado", "outro"] as const;
 const H = 3600_000;
+const TOTAL = 320; // ~5 por dia útil em 60 dias
+const HOJE = 9; // leads de hoje, para o gráfico por hora
 
 export function gerarSemente(agora: Date): Banco {
   const g = gerador(1999);
@@ -39,11 +41,19 @@ export function gerarSemente(agora: Date): Banco {
   const leads: LeadLocal[] = [];
   const banco: Banco = { leads, contatos: [], tentativas: [], historico: [], numero_comercial: "5589999990000" };
 
-  for (let i = 0; i < 74; i++) {
-    // Mais leads recentes que antigos; horário comercial em Teresina (8h às 20h).
-    const diasAtras = Math.floor(Math.pow(g.r(), 1.6) * 45);
+  const horaLocalAgora = new Date(t0 - 3 * H).getUTCHours();
+  for (let i = 0; i < TOTAL; i++) {
+    // Os primeiros saem de hoje (para o gráfico por hora); o resto nos últimos 60 dias,
+    // mais recentes que antigos, com menos movimento no fim de semana. Horário 7h às 21h (UTC-3).
+    let diasAtras = i < HOJE ? 0 : 1 + Math.floor(Math.pow(g.r(), 1.25) * 59);
+    const semana = () => new Date(t0 - 3 * H - diasAtras * 24 * H).getUTCDay();
+    for (let tenta = 0; tenta < 3 && i >= HOJE && (semana() === 0 || (semana() === 6 && g.r() < 0.5)); tenta++)
+      diasAtras = 1 + Math.floor(Math.pow(g.r(), 1.25) * 59);
     const base = new Date(t0 - diasAtras * 24 * H);
-    const hora = 8 + Math.floor(g.r() * 12);
+    // Picos no meio da manhã e no começo da noite, quando o anúncio mais roda.
+    const hora = i < HOJE
+      ? 7 + Math.floor(g.r() * Math.max(1, horaLocalAgora - 7))
+      : g.pesado([[7, 2], [8, 4], [9, 7], [10, 8], [11, 6], [12, 3], [13, 3], [14, 4], [15, 4], [16, 4], [17, 5], [18, 7], [19, 8], [20, 6], [21, 3]] as const);
     base.setUTCHours(hora + 3, Math.floor(g.r() * 60), 0, 0); // UTC-3
     let criado = base.getTime();
     if (criado > t0 - 20 * 60_000) criado = t0 - (20 + i) * 60_000;

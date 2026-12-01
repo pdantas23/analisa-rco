@@ -69,3 +69,13 @@ describe("captura do lead", () => {
     expect(ordem).toEqual(["gravar"]);
   });
 });
+
+describe("origem na captura", () => {
+  it("lead só com gclid é gravado como Google", async () => {
+    const { d, gravados } = deps();
+    const { utm_source: _u, ...semFonte } = valido;
+    void _u;
+    await processarCaptura({ ...semFonte, gclid: "Cj0KCQ" }, "1.1.1.1", d);
+    expect(gravados[0]).toMatchObject({ utm_source: "google", gclid: "Cj0KCQ" });
+  });
+});

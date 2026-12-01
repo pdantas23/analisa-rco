@@ -19,7 +19,10 @@ import type { LeadPainel } from "@/lib/dados/tipos";
 import { passouUmDiaUtil } from "@/lib/dia-util";
 import { formatarWhatsapp, linkWhatsapp, soDigitos } from "@/lib/telefone";
 import { haQuantoTempo } from "@/lib/tempo";
+import { intervaloDoPeriodo } from "@/lib/indicadores";
 import { IconeWhatsapp } from "../marca";
+import { Seletor } from "../lp/seletor";
+import { FiltroData, type FiltroPeriodo } from "./filtro-data";
 
 const COR_ETAPA: Record<Etapa, string> = {
   novo: "bg-azul",
@@ -56,6 +59,7 @@ export function Pipeline({ papel }: { papel: "rco" | "laboratorio" }) {
   const [leads, setLeads] = useState<LeadPainel[] | null>(null);
   const [agora, setAgora] = useState(() => new Date());
   const [busca, setBusca] = useState("");
+  const [periodo, setPeriodo] = useState<FiltroPeriodo>("todos");
   const [arrastando, setArrastando] = useState<LeadPainel | null>(null);
   const [tentativa, setTentativa] = useState<LeadPainel | null>(null);
   const [perda, setPerda] = useState<LeadPainel | null>(null);
@@ -85,11 +89,18 @@ export function Pipeline({ papel }: { papel: "rco" | "laboratorio" }) {
   const sensores = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor));
 
   const filtrados = useMemo(() => {
+    if (!leads) return [];
     const q = busca.trim().toLowerCase();
-    if (!q || !leads) return leads ?? [];
     const dq = soDigitos(q);
-    return leads.filter((l) => l.nome.toLowerCase().includes(q) || (dq.length >= 3 && l.whatsapp.includes(dq)));
-  }, [leads, busca]);
+    const faixa = periodo === "todos" ? null : intervaloDoPeriodo(periodo, agora);
+    return leads.filter((l) => {
+      if (faixa) {
+        const t = new Date(l.criado_em).getTime();
+        if (t < faixa.inicio.getTime() || t >= faixa.fim.getTime()) return false;
+      }
+      return !q || l.nome.toLowerCase().includes(q) || (dq.length >= 3 && l.whatsapp.includes(dq));
+    });
+  }, [leads, busca, periodo, agora]);
 
   async function mover(lead: LeadPainel, etapa: Etapa, motivo?: string, motivoOutro?: string) {
     const antes = leads;
@@ -112,18 +123,22 @@ export function Pipeline({ papel }: { papel: "rco" | "laboratorio" }) {
   }
 
   return (
-    <div className="flex h-[calc(100dvh-64px)] flex-col">
-      <div className="flex flex-wrap items-center gap-3 px-4 pb-3 pt-5 sm:px-6">
-        <h1 className="mr-auto text-2xl font-extrabold text-marinho">Leads</h1>
-        <label className="relative w-full sm:w-80">
-          <span className="sr-only">Buscar lead por nome ou telefone</span>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-tinta-3" aria-hidden />
-          <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar por nome ou telefone" className="campo min-h-11 pl-10 text-[15px]" />
-        </label>
+    <div className="flex h-[calc(100dvh-3.5rem)] flex-col lg:h-dvh">
+      <div className="px-3 pb-3 pt-4 sm:px-4">
+        <h1 className="text-2xl font-extrabold text-marinho">Leads</h1>
+        <p className="mt-0.5 text-sm text-tinta-2">Contatos que chegaram pelo site. Arraste o card para mudar a etapa.</p>
+        <div className="mt-3 flex gap-2 sm:gap-3">
+          <label className="relative min-w-0 flex-1">
+            <span className="sr-only">Buscar lead por nome ou telefone</span>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4.5 -translate-y-1/2 text-tinta-3" aria-hidden />
+            <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar por nome ou telefone" className="campo min-h-11 pl-10 text-[15px]" />
+          </label>
+          <FiltroData valor={periodo} mudar={setPeriodo} />
+        </div>
       </div>
 
       {aviso && (
-        <div role="alert" className="mx-4 mb-2 flex items-center justify-between gap-3 rounded-marca-sm bg-vermelho-suave px-4 py-2 text-sm font-medium text-vermelho sm:mx-6">
+        <div role="alert" className="mx-3 mb-2 flex sm:mx-4 items-center justify-between gap-3 rounded-marca-sm bg-vermelho-suave px-4 py-2 text-sm font-medium text-vermelho sm:mx-6">
           {aviso}
           <button onClick={() => setAviso(null)} aria-label="Fechar aviso">
             <X className="size-4" />
@@ -132,7 +147,7 @@ export function Pipeline({ papel }: { papel: "rco" | "laboratorio" }) {
       )}
 
       <DndContext sensors={sensores} onDragStart={(e) => setArrastando(leads?.find((l) => l.id === e.active.id) ?? null)} onDragEnd={soltar} onDragCancel={() => setArrastando(null)}>
-        <div className="flex flex-1 gap-4 overflow-x-auto px-4 pb-5 sm:px-6">
+        <div className="flex min-h-0 flex-1 gap-3 overflow-x-auto px-3 sm:px-4 lg:grid lg:grid-cols-5 lg:overflow-x-visible">
           {ETAPAS.map((etapa) => (
             <Coluna key={etapa.id} etapa={etapa.id} rotulo={etapa.rotulo} carregando={!leads}>
               {filtrados
@@ -174,14 +189,14 @@ function Coluna({ etapa, rotulo, carregando, children }: { etapa: Etapa; rotulo:
     <section
       ref={setNodeRef}
       aria-label={`${rotulo}: ${children.length} leads`}
-      className={`flex w-[280px] shrink-0 flex-col rounded-marca transition-colors ${isOver ? "bg-azul-suave ring-2 ring-azul/40" : "bg-linha/40"}`}
+      className={`flex min-h-0 w-[280px] shrink-0 flex-col rounded-t-marca lg:w-auto lg:min-w-0 transition-colors ${isOver ? "bg-azul-suave ring-2 ring-azul/40" : "bg-linha/40"}`}
     >
-      <header className="flex items-center gap-2 px-4 py-3">
+      <header className="flex items-center gap-2 px-4 pb-2 pt-3">
         <span className={`size-2.5 rounded-full ${COR_ETAPA[etapa]}`} aria-hidden />
         <h2 className="text-sm font-bold text-tinta">{rotulo}</h2>
         <span className="ml-auto rounded-full bg-branco px-2 py-0.5 text-xs font-bold text-tinta-2 num">{carregando ? "" : children.length}</span>
       </header>
-      <div className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-2.5 pb-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-2 pb-3 pt-1">
         {carregando
           ? Array.from({ length: 3 }, (_, i) => <div key={i} className="h-[150px] animate-pulse rounded-marca-md bg-branco/70" />)
           : children.length
@@ -207,7 +222,7 @@ function CorpoCartao({ lead, agora, papel, aoRegistrar, arrastando }: { lead: Le
   const parar = (e: React.PointerEvent | React.KeyboardEvent) => e.stopPropagation();
   return (
     <article
-      className={`flex h-[150px] cursor-grab flex-col rounded-marca-md bg-branco p-3.5 shadow-marca transition-shadow active:cursor-grabbing ${arrastando ? "rotate-2 shadow-marca-forte" : ""} ${parado ? "ring-2 ring-vermelho/70" : ""}`}
+      className={`flex shrink-0 cursor-grab flex-col rounded-marca-md bg-branco p-3 shadow-marca transition-shadow active:cursor-grabbing ${arrastando ? "rotate-2 shadow-marca-forte" : ""} ${parado ? "ring-2 ring-vermelho/70" : ""}`}
     >
       <div className="flex items-start gap-2">
         <h3 className="truncate font-bold text-tinta" title={lead.nome}>
@@ -219,10 +234,10 @@ function CorpoCartao({ lead, agora, papel, aoRegistrar, arrastando }: { lead: Le
       <p className="mt-1 truncate text-sm font-medium text-azul" title={lead.servico}>
         {lead.servico}
       </p>
-      <div className="mt-auto flex items-center gap-1.5">
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
         {parado ? (
-          <span className="inline-flex items-center gap-1 truncate rounded-full bg-vermelho-suave px-2 py-0.5 text-[11px] font-bold text-vermelho">
-            <Clock3 className="size-3" aria-hidden /> Sem contato há mais de 1 dia útil
+          <span className="inline-flex items-center gap-1 rounded-full bg-vermelho-suave px-2 py-0.5 text-[11px] font-bold leading-tight text-vermelho">
+            <Clock3 className="size-3 shrink-0" aria-hidden /> Sem contato há mais de 1 dia útil
           </span>
         ) : (
           <span className="rounded-full bg-fundo px-2 py-0.5 text-[11px] font-bold text-tinta-2 num">
@@ -243,12 +258,12 @@ function CorpoCartao({ lead, agora, papel, aoRegistrar, arrastando }: { lead: Le
             rel="noopener"
             aria-label={`Abrir conversa com ${lead.nome} no WhatsApp`}
             title="Abrir no WhatsApp"
-            className="grid size-9 shrink-0 place-items-center rounded-marca-sm bg-verde-suave text-verde hover:bg-verde hover:text-branco"
+            className="grid size-9 shrink-0 place-items-center rounded-marca-sm text-verde transition-colors hover:bg-verde-suave"
           >
             <IconeWhatsapp className="size-5" />
           </a>
           <button onClick={aoRegistrar} className="botao botao-claro !min-h-9 flex-1 !rounded-marca-sm !px-2 text-[13px]">
-            <PhoneCall className="size-4" aria-hidden /> Registrar tentativa
+            <PhoneCall className="size-4 shrink-0" aria-hidden /> <span className="hidden 2xl:inline">Registrar tentativa</span><span className="2xl:hidden">Tentativa</span>
           </button>
         </div>
       )}
@@ -279,13 +294,17 @@ function Dialogo({ titulo, fechar, children }: { titulo: string; fechar: () => v
 }
 
 function DialogoTentativa({ lead, fechar, salvo }: { lead: LeadPainel; fechar: () => void; salvo: (n: number) => void }) {
+  const [resultado, setResultado] = useState("");
   const [nota, setNota] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
   async function salvar(e: React.FormEvent) {
     e.preventDefault();
     setEnviando(true);
-    const r = await postar(`/api/painel/leads/${lead.id}/tentativas`, { nota: nota.trim() || null });
+    const r = await postar(`/api/painel/leads/${lead.id}/tentativas`, {
+      // Resultado e nota vão juntos no mesmo campo (ex.: "Não atendeu · ligar depois das 14h").
+      nota: [resultado, nota.trim()].filter(Boolean).join(" · ").slice(0, 200) || null,
+    });
     setEnviando(false);
     if (!r.ok) return setErro(r.erro ?? "");
     salvo(r.tentativas ?? lead.tentativas + 1);
@@ -294,15 +313,25 @@ function DialogoTentativa({ lead, fechar, salvo }: { lead: LeadPainel; fechar: (
   return (
     <Dialogo titulo={`Tentativa com ${lead.nome.split(" ")[0]}`} fechar={fechar}>
       <form onSubmit={salvar} className="mt-4 flex flex-col gap-4">
-        <p className="text-sm text-tinta-2">A data e a hora são gravadas sozinhas. A nota é opcional.</p>
-        <div className="flex flex-wrap gap-2">
-          {NOTAS_RAPIDAS.map((n) => (
-            <button type="button" key={n} onClick={() => setNota(n)} className={`rounded-full px-3 py-1.5 text-sm font-semibold ${nota === n ? "bg-azul text-branco" : "bg-fundo text-tinta-2 hover:bg-azul-suave"}`}>
-              {n}
-            </button>
-          ))}
-        </div>
-        <input value={nota} onChange={(e) => setNota(e.target.value)} maxLength={200} placeholder="Nota curta (opcional)" className="campo" />
+        <p className="text-sm text-tinta-2">A data e a hora são gravadas sozinhas. Resultado e nota são opcionais.</p>
+        <Seletor
+          name="resultado"
+          grupos={[{ grupo: "Como foi a tentativa", itens: NOTAS_RAPIDAS }]}
+          placeholder="Escolha o resultado (opcional)"
+          onEscolher={setResultado}
+        />
+        <label className="flex flex-col gap-1">
+          <textarea
+            value={nota}
+            onChange={(e) => setNota(e.target.value)}
+            maxLength={170}
+            rows={4}
+            aria-label="Nota da tentativa"
+            placeholder="Nota (opcional)"
+            className="campo min-h-28 resize-y py-3 leading-relaxed"
+          />
+          <span className="self-end text-xs text-tinta-3 num">{nota.length}/170</span>
+        </label>
         {erro && <p role="alert" className="text-sm font-medium text-vermelho">{erro}</p>}
         <button className="botao w-full" disabled={enviando}>
           {enviando ? "Salvando" : "Salvar tentativa"}

@@ -13,7 +13,7 @@ npm install
 npm run dev        # http://127.0.0.1:3600
 ```
 
-Sem `SUPABASE_URL` no ambiente, roda em **modo local**: leads de exemplo de Oeiras e região em `.local/` (fora do git), login de desenvolvimento mostrado na tela `/painel/entrar` e aviso de WhatsApp só no log. Para recomeçar os dados de exemplo, apague a pasta `.local/`.
+Sem `SUPABASE_URL` no ambiente, roda em **modo local**: leads de exemplo de Oeiras e região em `.local/` (fora do git), login de desenvolvimento (`rco@analisa.local` / `rco` e `laboratorio@analisa.local` / `laboratorio`) e aviso de WhatsApp só no log. Para recomeçar os dados de exemplo, apague a pasta `.local/`.
 
 Testes: `npm test` · tipos: `npm run typecheck`.
 

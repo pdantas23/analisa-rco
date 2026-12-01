@@ -1,15 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import { SERVICOS } from "@/lib/conteudo";
+import { guardarOrigem, origemParaEnvio } from "@/lib/origem";
 import { mascararTelefone } from "@/lib/telefone";
 import { IconeWhatsapp } from "../marca";
 import { Seletor } from "./seletor";
 
 type Estado = { tipo: "parado" } | { tipo: "enviando" } | { tipo: "ok"; nome: string; whatsapp: string } | { tipo: "erro"; texto: string; campo?: string };
 
-const PARAMETROS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"] as const;
 
 /** O mesmo envio reaproveita o mesmo id (duplo clique ou reenvio não criam lead repetido). */
 function idDoEnvio(): string {
@@ -24,16 +24,27 @@ function idDoEnvio(): string {
   }
 }
 
+/** localStorage quando existe; sem ele (bloqueado), um vazio que não guarda nada. */
+function armazenamento(): Pick<Storage, "getItem" | "setItem" | "removeItem"> {
+  try {
+    return window.localStorage;
+  } catch {
+    return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+  }
+}
+
 export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
   const [estado, setEstado] = useState<Estado>({ tipo: "parado" });
   const [telefone, setTelefone] = useState("");
   const enviando = useRef(false);
 
+  // Guarda a origem já na chegada: quem envia depois, sem o link do anúncio, não a perde.
+  useEffect(() => guardarOrigem(window.location.search, armazenamento()), []);
+
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (enviando.current) return;
     const f = new FormData(e.currentTarget);
-    const q = new URLSearchParams(window.location.search);
     const corpo: Record<string, string> = {
       submission_id: idDoEnvio(),
       nome: String(f.get("nome") ?? ""),
@@ -43,7 +54,7 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
       pagina: window.location.pathname,
       versao_pagina: "v1",
     };
-    for (const p of PARAMETROS) if (q.get(p)) corpo[p] = q.get(p)!;
+    Object.assign(corpo, origemParaEnvio(window.location.search, armazenamento()));
     if (!corpo.servico) {
       setEstado({ tipo: "erro", texto: "Escolha o exame ou a consulta que você procura.", campo: "servico" });
       return;
@@ -108,11 +119,13 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
           aria-invalid={erroEm("whatsapp")}
         />
       </label>
-      <label className="flex flex-col gap-1.5">
-        <span className="flex items-center gap-2 text-sm font-semibold">
+      {/* div, não label: dentro de um label, o clique numa opção "clicava" o botão de novo e a lista reabria. */}
+      <div className="flex flex-col gap-1.5">
+        <span id="rotulo-servico" className="flex items-center gap-2 text-sm font-semibold">
           O que você procura
         </span>
         <Seletor
+          rotuloId="rotulo-servico"
           name="servico"
           grupos={SERVICOS}
           placeholder="Escolha um exame ou consulta"
@@ -121,7 +134,7 @@ export function Formulario({ linkWhatsapp }: { linkWhatsapp: string | null }) {
             if (erroEm("servico")) setEstado({ tipo: "parado" });
           }}
         />
-      </label>
+      </div>
 
       {/* Campo escondido contra robô: pessoa não vê nem preenche. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

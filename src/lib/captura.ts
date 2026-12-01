@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { TODOS_SERVICOS } from "./conteudo";
+import { deduzirFonte } from "./origem";
 import { normalizarWhatsapp } from "./telefone";
 
 /**
@@ -61,7 +62,7 @@ export async function processarCaptura(corpo: unknown, ip: string, deps: Depende
   const { website: _honeypot, ...dados } = p.data;
   void _honeypot;
 
-  const r = await deps.gravar(dados);
+  const r = await deps.gravar(deduzirFonte(dados));
   if (!r.ok) {
     if (r.error === "rate_limited") return { status: 200, corpo: { ok: true } };
     return { status: 400, corpo: { ok: false, erro: ERROS[r.error ?? ""] ?? "Não foi possível enviar agora. Tente de novo.", campo: r.field } };

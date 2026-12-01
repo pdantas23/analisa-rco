@@ -11,12 +11,15 @@ type Grupo = { grupo: string; itens: string[] };
  * O valor vai num input escondido com `name`, então o FormData do formulário continua igual.
  */
 export function Seletor({
+  rotuloId,
   name,
   grupos,
   placeholder,
   invalido,
   onEscolher,
 }: {
+  /** id do texto que nomeia o campo (o Seletor não deve ficar dentro de um <label>). */
+  rotuloId?: string;
   name: string;
   grupos: Grupo[];
   placeholder: string;
@@ -124,6 +127,7 @@ export function Seletor({
         aria-controls={`${id}-lista`}
         aria-activedescendant={aberto ? `${id}-op-${ativo}` : undefined}
         aria-invalid={invalido || undefined}
+        aria-labelledby={rotuloId ? `${rotuloId} ${id}-botao` : undefined}
         onClick={() => (aberto ? setAberto(false) : abrir())}
         onKeyDown={teclado}
         className={`campo flex items-center justify-between gap-3 text-left ${aberto ? "!border-azul shadow-[0_0_0_4px_var(--azul-suave)]" : ""} ${
