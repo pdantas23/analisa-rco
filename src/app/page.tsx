@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight, Baby, BadgeCheck, Brain, Building2, Droplets, Ear, HeartHandshake, HeartPulse, MapPin, Phone, History, Microscope, Sparkles, Stethoscope, type LucideIcon } from "lucide-react";
 import fachada from "@/assets/fachada.jpg";
 import { CartaoVivo } from "@/components/lp/cartao-vivo";
-import { MenuCelular } from "@/components/lp/menu-celular";
 import { FotoParallax } from "@/components/lp/foto-parallax";
 import { Formulario } from "@/components/lp/formulario";
 import { Bolhas, Gota, IconeInstagram, IconeWhatsapp, Sinal } from "@/components/marca";
@@ -50,13 +49,17 @@ const MENU = [
 export default function Pagina() {
   return (
     <>
-      <header className="relative z-50 bg-azul">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:py-4">
+      <header className="bg-azul">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3.5 py-3 sm:gap-4 sm:px-6 lg:py-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marca/logo-sobre-azul.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-10 w-auto sm:h-12" />
-          <nav aria-label="Seções da página" className="hidden items-center gap-7 lg:flex">
+          <img src="/marca/logo-sobre-azul.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-7 w-auto shrink-0 sm:h-11 lg:h-12" />
+          <nav aria-label="Seções da página" className="flex min-w-0 items-center gap-[clamp(8px,2.6vw,14px)] overflow-x-auto sm:gap-6 lg:gap-7">
             {MENU.map((m) => (
-              <a key={m.href} href={m.href} className="text-sm font-semibold text-branco/85 transition-colors hover:text-branco">
+              <a
+                key={m.href}
+                href={m.href}
+                className="shrink-0 py-2 text-[clamp(11px,3.2vw,13.5px)] font-semibold text-branco/85 transition-colors hover:text-branco sm:text-sm"
+              >
                 {m.rotulo}
               </a>
             ))}
@@ -64,7 +67,6 @@ export default function Pagina() {
           <a href="#formulario" className="botao botao-claro botao-pequeno hidden shrink-0 lg:inline-flex">
             {OFERTA.chamada}
           </a>
-          <MenuCelular itens={MENU} chamada={OFERTA.chamada} />
         </div>
       </header>
 
