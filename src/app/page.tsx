@@ -175,35 +175,40 @@ export default function Pagina() {
           </div>
         </section>
 
-        {/* Quem somos + convênios */}
+        {/* Quem somos */}
         <section id="quem-somos" className="scroll-mt-4 bg-fundo py-16 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1.25fr_1fr] md:items-start md:gap-14">
-            <div>
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="max-w-3xl">
               <p className="rotulo">Quem somos</p>
               <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Mais de 25 anos cuidando de Oeiras e região</h2>
               <p className="mt-6 text-lg leading-relaxed text-tinta-2">{QUEM_SOMOS}</p>
             </div>
-            <div id="convenios" className="cartao scroll-mt-4 p-6 sm:p-8">
-              <h3 className="flex items-center gap-3 text-xl font-bold text-marinho">
-                <BadgeCheck className="size-6 shrink-0 text-verde" aria-hidden />
-                Convênios atendidos
-              </h3>
-              <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-2">
-                {CONVENIOS.map((c) => (
-                  <li key={c.nome} className="grid h-24 place-items-center rounded-marca-md border border-linha bg-branco px-5">
-                    {c.logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={c.logo} alt={c.nome} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
-                    ) : (
-                      <span className="text-lg font-extrabold tracking-wide text-marinho">{c.nome}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 border-t border-linha pt-5 text-tinta-2">
-                Também atendemos <strong className="text-marinho">particular</strong>.
-              </p>
-            </div>
+          </div>
+        </section>
+
+        {/* Convênios */}
+        <section id="convenios" className="scroll-mt-4 bg-branco py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="rotulo">Convênios</p>
+            <h2 className="mt-2 flex items-center gap-3 text-3xl font-extrabold text-marinho sm:text-4xl">
+              <BadgeCheck className="size-8 shrink-0 text-verde" aria-hidden />
+              Convênios atendidos
+            </h2>
+            <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              {CONVENIOS.map((c) => (
+                <li key={c.nome} className="grid h-28 place-items-center rounded-marca-md border border-linha bg-branco px-5 shadow-marca">
+                  {c.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={c.logo} alt={c.nome} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
+                  ) : (
+                    <span className="text-lg font-extrabold tracking-wide text-marinho">{c.nome}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-lg text-tinta-2">
+              Também atendemos <strong className="text-marinho">particular</strong>.
+            </p>
           </div>
         </section>
 
