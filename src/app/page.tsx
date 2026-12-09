@@ -189,14 +189,21 @@ export default function Pagina() {
         {/* Convênios */}
         <section id="convenios" className="scroll-mt-4 bg-branco py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <p className="rotulo">Convênios</p>
-            <h2 className="mt-2 flex items-center gap-3 text-3xl font-extrabold text-marinho sm:text-4xl">
+            <p className="rotulo text-center">Convênios</p>
+            <h2 className="mt-2 flex items-center justify-center gap-3 text-center text-3xl font-extrabold text-marinho sm:text-4xl">
               <BadgeCheck className="size-8 shrink-0 text-verde" aria-hidden />
               Convênios atendidos
             </h2>
-            <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {CONVENIOS.map((c) => (
-                <li key={c.nome} className="grid h-28 place-items-center rounded-marca-md border border-linha bg-branco px-5 shadow-marca">
+          </div>
+          <div className="faixa mt-10 overflow-hidden py-2">
+            <ul className="faixa-trilha" aria-label="Convênios atendidos">
+              {/* 4 cópias: cada metade da trilha (2 cópias) cobre telas de até ~2400 px sem buraco */}
+              {[...CONVENIOS, ...CONVENIOS, ...CONVENIOS, ...CONVENIOS].map((c, i) => (
+                <li
+                  key={`${c.nome}-${i}`}
+                  aria-hidden={i >= CONVENIOS.length || undefined}
+                  className="mr-4 grid h-28 w-48 shrink-0 place-items-center rounded-marca-md border border-linha bg-branco px-6 shadow-marca sm:mr-6 sm:w-56"
+                >
                   {c.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={c.logo} alt={c.nome} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
@@ -206,8 +213,11 @@ export default function Pagina() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-lg text-tinta-2">
-              Também atendemos <strong className="text-marinho">particular</strong>.
+          </div>
+          <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+            <p className="mt-10 text-lg leading-relaxed text-tinta-2">
+              Não tem convênio? <strong className="text-marinho">Atendemos particular</strong>, com o mesmo cuidado e a mesma
+              agilidade nos resultados.
             </p>
           </div>
         </section>
