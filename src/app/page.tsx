@@ -176,10 +176,15 @@ export default function Pagina() {
                 <BadgeCheck className="size-6 shrink-0 text-verde" aria-hidden />
                 Convênios atendidos
               </h3>
-              <ul className="mt-5 flex flex-wrap gap-2.5">
+              <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-2">
                 {CONVENIOS.map((c) => (
-                  <li key={c} className="rounded-full bg-azul-suave px-4 py-2 text-sm font-bold text-azul">
-                    {c}
+                  <li key={c.nome} className="grid h-24 place-items-center rounded-marca-md border border-linha bg-branco px-5">
+                    {c.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.logo} alt={c.nome} loading="lazy" className="max-h-14 w-auto max-w-full object-contain" />
+                    ) : (
+                      <span className="text-lg font-extrabold tracking-wide text-marinho">{c.nome}</span>
+                    )}
                   </li>
                 ))}
               </ul>

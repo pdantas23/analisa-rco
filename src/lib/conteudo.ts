@@ -104,7 +104,17 @@ export const ESPECIALIDADES = [
 export const QUEM_SOMOS =
   "Fundado em 1999 pelo bioquímico Evandro Carvalho, o Laboratório Analisa soma mais de 25 anos de história e pioneirismo na microrregião de Oeiras. Foi o primeiro da região a atender convênios e a incorporar tecnologia de ponta na execução de exames bioquímicos e hematológicos. Com foco na excelência diagnóstica e no bem-estar dos pacientes, o laboratório une precisão técnica e atendimento humanizado em processos seguros e ágeis, da coleta a vácuo ao acesso prático aos laudos online.";
 
-export const CONVENIOS = ["IASPI", "CAMED", "GEAP", "UNIMED", "CAPESESP"] as const;
+/**
+ * Convênios. `logo` é o arquivo em public/convenios (tirado do site oficial de cada um).
+ * IASPI e CAMED ainda sem logo em boa qualidade: aparecem pelo nome até chegar o arquivo.
+ */
+export const CONVENIOS: { nome: string; logo: string | null }[] = [
+  { nome: "IASPI", logo: null },
+  { nome: "CAMED", logo: null },
+  { nome: "GEAP", logo: "/convenios/geap.svg" },
+  { nome: "Unimed", logo: "/convenios/unimed.svg" },
+  { nome: "CAPESESP", logo: "/convenios/capesesp.png" },
+];
 
 /**
  * Responsável técnico: o laboratório pediu a seção, mas os dados ainda não vieram.
