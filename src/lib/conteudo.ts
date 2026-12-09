@@ -60,43 +60,36 @@ export const CONFIANCA = [
 export const ESPECIALIDADES = [
   {
     nome: "Neurocirurgia",
-    medico: "Neurocirurgião",
     texto:
       "Médico especialista no tratamento cirúrgico de doenças complexas do sistema nervoso central e periférico, incluindo o cérebro, a medula espinhal e os nervos. Atua em casos como tumores cerebrais, aneurismas, traumatismos cranianos e patologias graves da coluna vertebral, como hérnias de disco.",
   },
   {
     nome: "Cardiologia",
-    medico: "Cardiologista",
     texto:
       "Especialista responsável pelo diagnóstico, prevenção e tratamento de doenças do coração e do sistema circulatório. Acompanha fatores de risco, como hipertensão e colesterol alto, além de tratar condições como arritmias, insuficiência cardíaca e infarto.",
   },
   {
     nome: "Pediatria",
-    medico: "Pediatra",
     texto:
       "Médico dedicado ao acompanhamento integral da saúde física, mental e emocional de bebês, crianças e adolescentes até o fim da puberdade. Além de tratar doenças infantis, realiza a puericultura, monitorando o crescimento, o desenvolvimento, a alimentação e o calendário vacinal.",
   },
   {
     nome: "Otorrinolaringologia",
-    medico: "Otorrinolaringologista",
     texto:
       "Especialista que cuida clínica e cirurgicamente dos ouvidos, nariz, seios da face, faringe e laringe. Trata condições como rinite, sinusite, otite, amigdalite, perda auditiva, labirintite, alterações na voz e distúrbios do sono, como ronco e apneia.",
   },
   {
     nome: "Dermatologia",
-    medico: "Dermatologista",
     texto:
       "Médico voltado para a prevenção, diagnóstico e tratamento de doenças da pele, cabelos, unhas e mucosas, como acne, alergias, psoríase e micoses. Também atua no rastreamento e cirurgia do câncer de pele, além de procedimentos estéticos e de rejuvenescimento.",
   },
   {
     nome: "Geriatria",
-    medico: "Geriatra",
     texto:
       "Especialista no cuidado integral da saúde do idoso, gerenciando múltiplas doenças crônicas e o uso seguro de medicamentos. Seu foco é preservar a autonomia e a qualidade de vida, prevenindo e tratando condições como quedas, perda muscular e demências, como o Alzheimer.",
   },
   {
     nome: "Endocrinologia",
-    medico: "Endocrinologista",
     texto:
       "Médico que diagnostica e trata distúrbios das glândulas produtoras de hormônios, regulando o metabolismo, o crescimento e a reprodução. É a referência para o tratamento de diabetes, obesidade, alterações da tireoide, osteoporose e desequilíbrios hormonais, como menopausa e SOP.",
   },

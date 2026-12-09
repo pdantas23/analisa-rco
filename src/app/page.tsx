@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, Building2, MapPin, Phone, History, Microscope, Stethoscope } from "lucide-react";
+import { ArrowRight, Baby, BadgeCheck, Brain, Building2, Droplets, Ear, HeartHandshake, HeartPulse, MapPin, Phone, History, Microscope, Sparkles, Stethoscope, type LucideIcon } from "lucide-react";
 import fachada from "@/assets/fachada.jpg";
 import { CartaoVivo } from "@/components/lp/cartao-vivo";
 import { FotoParallax } from "@/components/lp/foto-parallax";
@@ -27,6 +27,17 @@ const LINK_WHATSAPP = NUMERO_BOTAO ? linkWhatsapp(NUMERO_BOTAO, "Olá! Vim pelo 
 
 const ICONES = [Gota, Bolhas, Sinal];
 const ICONES_CONFIANCA = [History, Building2, Microscope];
+
+/** Ícone de cada especialidade (a que não estiver aqui usa o estetoscópio). */
+const ICONE_ESPECIALIDADE: Record<string, LucideIcon> = {
+  Neurocirurgia: Brain,
+  Cardiologia: HeartPulse,
+  Pediatria: Baby,
+  Otorrinolaringologia: Ear,
+  Dermatologia: Sparkles,
+  Geriatria: HeartHandshake,
+  Endocrinologia: Droplets,
+};
 
 const MENU = [
   { href: "#especialidades", rotulo: "Especialidades" },
@@ -145,12 +156,12 @@ export default function Pagina() {
                   key={e.nome}
                   className={`cartao flex flex-col gap-3 p-6 ${i === ESPECIALIDADES.length - 1 && ESPECIALIDADES.length % 3 === 1 ? "lg:col-start-2" : ""}`}
                 >
-                  <h3 className="flex items-start gap-3 text-xl font-bold text-marinho">
-                    <Stethoscope className="mt-0.5 size-6 shrink-0 text-verde" aria-hidden />
-                    <span>
-                      {e.nome}
-                      <span className="block text-sm font-semibold text-azul">{e.medico}</span>
-                    </span>
+                  <h3 className="flex items-center gap-3 text-xl font-bold text-marinho">
+                    {(() => {
+                      const Icone = ICONE_ESPECIALIDADE[e.nome] ?? Stethoscope;
+                      return <Icone className="size-6 shrink-0 text-verde" aria-hidden />;
+                    })()}
+                    {e.nome}
                   </h3>
                   <p className="leading-relaxed text-tinta-2">{e.texto}</p>
                 </article>
