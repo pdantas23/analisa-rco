@@ -1,11 +1,23 @@
 import Image from "next/image";
-import { ArrowRight, Building2, MapPin, Phone, History, Microscope } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, MapPin, Phone, History, Microscope, Stethoscope } from "lucide-react";
 import fachada from "@/assets/fachada.jpg";
 import { CartaoVivo } from "@/components/lp/cartao-vivo";
 import { FotoParallax } from "@/components/lp/foto-parallax";
 import { Formulario } from "@/components/lp/formulario";
 import { Bolhas, Gota, IconeInstagram, IconeWhatsapp, Sinal } from "@/components/marca";
-import { CONFIANCA, ENDERECO, INSTAGRAM, NOME_COMPLETO, OFERTA, SERVICOS_DESTAQUE, TELEFONE } from "@/lib/conteudo";
+import {
+  CONFIANCA,
+  CONVENIOS,
+  ENDERECO,
+  ESPECIALIDADES,
+  INSTAGRAM,
+  NOME_COMPLETO,
+  OFERTA,
+  QUEM_SOMOS,
+  RESPONSAVEL_TECNICO,
+  SERVICOS_DESTAQUE,
+  TELEFONE,
+} from "@/lib/conteudo";
 import { linkWhatsapp } from "@/lib/telefone";
 
 /** Botão de WhatsApp: número do atendimento ainda não definido (PROVISÓRIO, vem do Luis). */
@@ -15,6 +27,13 @@ const LINK_WHATSAPP = NUMERO_BOTAO ? linkWhatsapp(NUMERO_BOTAO, "Olá! Vim pelo 
 const ICONES = [Gota, Bolhas, Sinal];
 const ICONES_CONFIANCA = [History, Building2, Microscope];
 
+const MENU = [
+  { href: "#especialidades", rotulo: "Especialidades" },
+  { href: "#quem-somos", rotulo: "Quem somos" },
+  { href: "#convenios", rotulo: "Convênios" },
+  ...(RESPONSAVEL_TECNICO ? [{ href: "#responsavel-tecnico", rotulo: "Responsável técnico" }] : []),
+];
+
 export default function Pagina() {
   return (
     <>
@@ -22,10 +41,26 @@ export default function Pagina() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca/logo-sobre-azul.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-11 w-auto sm:h-12" />
+          <nav aria-label="Seções da página" className="hidden items-center gap-7 lg:flex">
+            {MENU.map((m) => (
+              <a key={m.href} href={m.href} className="text-sm font-semibold text-branco/85 transition-colors hover:text-branco">
+                {m.rotulo}
+              </a>
+            ))}
+          </nav>
           <a href="#formulario" className="botao botao-claro botao-pequeno shrink-0">
             {OFERTA.chamada}
           </a>
         </div>
+        <nav aria-label="Seções da página" className="border-t border-branco/15 lg:hidden">
+          <div className="mx-auto flex max-w-7xl gap-5 overflow-x-auto px-4 py-2.5 sm:px-6">
+            {MENU.map((m) => (
+              <a key={m.href} href={m.href} className="shrink-0 text-sm font-semibold text-branco/85 hover:text-branco">
+                {m.rotulo}
+              </a>
+            ))}
+          </div>
+        </nav>
       </header>
 
       <main>
@@ -98,6 +133,63 @@ export default function Pagina() {
           </div>
         </section>
 
+        {/* Especialidades médicas da clínica */}
+        <section id="especialidades" className="scroll-mt-4 bg-branco py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="rotulo">Especialidades</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Médicos especialistas na nossa sede</h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {ESPECIALIDADES.map((e, i) => (
+                <article
+                  key={e.nome}
+                  className={`cartao flex flex-col gap-3 p-6 ${i === ESPECIALIDADES.length - 1 && ESPECIALIDADES.length % 3 === 1 ? "lg:col-start-2" : ""}`}
+                >
+                  <h3 className="flex items-start gap-3 text-xl font-bold text-marinho">
+                    <Stethoscope className="mt-0.5 size-6 shrink-0 text-verde" aria-hidden />
+                    <span>
+                      {e.nome}
+                      <span className="block text-sm font-semibold text-azul">{e.medico}</span>
+                    </span>
+                  </h3>
+                  <p className="leading-relaxed text-tinta-2">{e.texto}</p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-10 flex justify-center">
+              <a href="#formulario" className="botao botao-brilho min-h-14 px-7 text-base">
+                Quero marcar uma consulta
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Quem somos + convênios */}
+        <section id="quem-somos" className="scroll-mt-4 bg-fundo py-16 md:py-20">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1.25fr_1fr] md:items-start md:gap-14">
+            <div>
+              <p className="rotulo">Quem somos</p>
+              <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Mais de 25 anos cuidando de Oeiras e região</h2>
+              <p className="mt-6 text-lg leading-relaxed text-tinta-2">{QUEM_SOMOS}</p>
+            </div>
+            <div id="convenios" className="cartao scroll-mt-4 p-6 sm:p-8">
+              <h3 className="flex items-center gap-3 text-xl font-bold text-marinho">
+                <BadgeCheck className="size-6 shrink-0 text-verde" aria-hidden />
+                Convênios atendidos
+              </h3>
+              <ul className="mt-5 flex flex-wrap gap-2.5">
+                {CONVENIOS.map((c) => (
+                  <li key={c} className="rounded-full bg-azul-suave px-4 py-2 text-sm font-bold text-azul">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-linha pt-5 text-tinta-2">
+                Também atendemos <strong className="text-marinho">particular</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Por que a Analisa: foto da sede ao fundo com véu azul, curva branca e cards por cima */}
         <section className="relative overflow-hidden bg-azul-suave pt-16 md:pt-24">
           {/* A faixa azul termina antes do fim da seção, escondida pela curva: a borda de baixo
@@ -135,6 +227,27 @@ export default function Pagina() {
             </div>
           </div>
         </section>
+
+        {/* Responsável técnico: só aparece quando os dados chegarem (RESPONSAVEL_TECNICO em conteudo.ts) */}
+        {RESPONSAVEL_TECNICO && (
+          <section id="responsavel-tecnico" className="scroll-mt-4 bg-branco py-16 md:py-20">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6">
+              <p className="rotulo">Responsável técnico</p>
+              <div className="cartao mt-4 p-6 sm:p-8">
+                <h2 className="text-2xl font-extrabold text-marinho sm:text-3xl">{RESPONSAVEL_TECNICO.nome}</h2>
+                <p className="mt-1 font-semibold text-azul num">{RESPONSAVEL_TECNICO.registro}</p>
+                <ul className="mt-5 flex flex-col gap-2.5">
+                  {RESPONSAVEL_TECNICO.qualificacao.map((q) => (
+                    <li key={q} className="flex gap-3 text-tinta-2">
+                      <BadgeCheck className="mt-0.5 size-5 shrink-0 text-verde" aria-hidden />
+                      {q}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Formulário */}
         <section id="formulario" className="scroll-mt-4 bg-azul-suave py-16 md:py-24">
