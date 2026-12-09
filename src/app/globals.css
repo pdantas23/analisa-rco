@@ -266,7 +266,7 @@ h3 {
 }
 
 /* Faixa de convênios: a lista é renderizada duas vezes e a trilha anda metade
-   da própria largura, então o fim emenda no começo sem salto. Para no hover/foco. */
+   da própria largura, então o fim emenda no começo sem salto. */
 .faixa {
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
@@ -274,10 +274,6 @@ h3 {
   display: flex;
   width: max-content;
   animation: faixa-anda 50s linear infinite;
-}
-.faixa:hover .faixa-trilha,
-.faixa:focus-within .faixa-trilha {
-  animation-play-state: paused;
 }
 @keyframes faixa-anda {
   to {

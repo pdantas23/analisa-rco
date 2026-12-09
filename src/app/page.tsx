@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowRight, Baby, BadgeCheck, Brain, Building2, Droplets, Ear, HeartHandshake, HeartPulse, MapPin, Phone, History, Microscope, Sparkles, Stethoscope, type LucideIcon } from "lucide-react";
 import fachada from "@/assets/fachada.jpg";
 import { CartaoVivo } from "@/components/lp/cartao-vivo";
+import { MenuCelular } from "@/components/lp/menu-celular";
 import { FotoParallax } from "@/components/lp/foto-parallax";
 import { Formulario } from "@/components/lp/formulario";
 import { Bolhas, Gota, IconeInstagram, IconeWhatsapp, Sinal } from "@/components/marca";
@@ -49,10 +50,10 @@ const MENU = [
 export default function Pagina() {
   return (
     <>
-      <header className="bg-azul">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+      <header className="relative z-50 bg-azul">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:py-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marca/logo-sobre-azul.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-11 w-auto sm:h-12" />
+          <img src="/marca/logo-sobre-azul.svg" alt={NOME_COMPLETO} width={168} height={62} className="h-10 w-auto sm:h-12" />
           <nav aria-label="Seções da página" className="hidden items-center gap-7 lg:flex">
             {MENU.map((m) => (
               <a key={m.href} href={m.href} className="text-sm font-semibold text-branco/85 transition-colors hover:text-branco">
@@ -60,19 +61,11 @@ export default function Pagina() {
               </a>
             ))}
           </nav>
-          <a href="#formulario" className="botao botao-claro botao-pequeno shrink-0">
+          <a href="#formulario" className="botao botao-claro botao-pequeno hidden shrink-0 lg:inline-flex">
             {OFERTA.chamada}
           </a>
+          <MenuCelular itens={MENU} chamada={OFERTA.chamada} />
         </div>
-        <nav aria-label="Seções da página" className="border-t border-branco/15 lg:hidden">
-          <div className="mx-auto flex max-w-7xl gap-5 overflow-x-auto px-4 py-2.5 sm:px-6">
-            {MENU.map((m) => (
-              <a key={m.href} href={m.href} className="shrink-0 text-sm font-semibold text-branco/85 hover:text-branco">
-                {m.rotulo}
-              </a>
-            ))}
-          </div>
-        </nav>
       </header>
 
       <main>
