@@ -190,14 +190,13 @@ export default function Pagina() {
               Convênios atendidos
             </h2>
           </div>
-          <div className="faixa mt-10 overflow-hidden py-2">
-            <ul className="faixa-trilha" aria-label="Convênios atendidos">
-              {/* 4 cópias: cada metade da trilha (2 cópias) cobre telas de até ~2400 px sem buraco */}
-              {[...CONVENIOS, ...CONVENIOS, ...CONVENIOS, ...CONVENIOS].map((c, i) => (
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            {/* flex-wrap centralizado: no celular ficam 2 por linha e o 5º fica sozinho no meio */}
+            <ul className="mt-10 flex flex-wrap justify-center gap-4" aria-label="Convênios atendidos">
+              {CONVENIOS.map((c) => (
                 <li
-                  key={`${c.nome}-${i}`}
-                  aria-hidden={i >= CONVENIOS.length || undefined}
-                  className="mr-4 grid h-28 w-48 shrink-0 place-items-center rounded-marca-md border border-linha bg-branco px-6 shadow-marca sm:mr-6 sm:w-56"
+                  key={c.nome}
+                  className="grid h-28 w-[calc(50%-0.5rem)] place-items-center rounded-marca-md border border-linha bg-branco px-5 shadow-marca lg:w-[calc(20%-0.8rem)]"
                 >
                   {c.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element

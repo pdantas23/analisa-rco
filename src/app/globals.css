@@ -264,27 +264,3 @@ h3 {
     box-shadow: 0 0 24px 3px rgb(77 155 230 / 0.6);
   }
 }
-
-/* Faixa de convênios: a lista é renderizada duas vezes e a trilha anda metade
-   da própria largura, então o fim emenda no começo sem salto. */
-.faixa {
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-.faixa-trilha {
-  display: flex;
-  width: max-content;
-  animation: faixa-anda 50s linear infinite;
-}
-@keyframes faixa-anda {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .faixa {
-    overflow-x: auto;
-  }
-  .faixa-trilha {
-    animation: none;
-  }
-}
