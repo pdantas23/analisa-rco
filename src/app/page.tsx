@@ -305,8 +305,10 @@ export default function Pagina() {
         </section>
       </main>
 
-      <footer className="border-t border-linha bg-fundo">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 pb-24 pt-8 text-center sm:px-6 md:gap-4 md:pb-12 md:pt-12">
+      {/* O rodapé fica acima do botão flutuante (z-60 &gt; z-50): ao chegar no fim da página o botão
+          passa por baixo dele, e não precisa sobrar margem para não cobrir o texto. O WhatsApp está nos contatos. */}
+      <footer className="relative z-[60] border-t border-linha bg-fundo">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 pb-6 pt-8 text-center sm:px-6 md:gap-4 md:pb-12 md:pt-12">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={130} height={48} className="h-8 w-auto md:h-10" />
           {/* No celular o endereço ocupa a linha toda e os contatos dividem as linhas de baixo */}
