@@ -35,7 +35,7 @@ Tudo marcado em `src/lib/conteudo.ts` (`CONTEUDO_PROVISORIO`) e com o selo "Prov
 
 - texto da oferta, lista de serviços do formulário e motivos de perda (vêm do Luis com a Emilianna);
 - fotos da equipe;
-- número do botão de WhatsApp (`NEXT_PUBLIC_WHATSAPP_BOTAO`);
+- ~~número do botão de WhatsApp~~ definido em 09/12/2026: (89) 99403-9196, em `WHATSAPP_ATENDIMENTO` (`NEXT_PUBLIC_WHATSAPP_BOTAO` troca, se preenchida);
 - **fonte**: Plus Jakarta Sans no lugar de Pacaembu e Setar (comerciais, sem licença web). Trocar só no token `--font-marca` (`globals.css`) e em `layout.tsx`.
 
 A identidade visual (cores, logos e símbolo) é a oficial do manual da marca. A cor só aparece por token (`globals.css`).

@@ -17,11 +17,12 @@ import {
   RESPONSAVEL_TECNICO,
   SERVICOS_DESTAQUE,
   TELEFONE,
+  WHATSAPP_ATENDIMENTO,
 } from "@/lib/conteudo";
-import { linkWhatsapp } from "@/lib/telefone";
+import { formatarWhatsapp, linkWhatsapp } from "@/lib/telefone";
 
-/** Botão de WhatsApp: número do atendimento ainda não definido (PROVISÓRIO, vem do Luis). */
-const NUMERO_BOTAO = process.env.NEXT_PUBLIC_WHATSAPP_BOTAO ?? "";
+/** WhatsApp do atendimento: a variável de ambiente, se preenchida, troca o número padrão. */
+const NUMERO_BOTAO = process.env.NEXT_PUBLIC_WHATSAPP_BOTAO || WHATSAPP_ATENDIMENTO.numero;
 const LINK_WHATSAPP = NUMERO_BOTAO ? linkWhatsapp(NUMERO_BOTAO, "Olá! Vim pelo site e gostaria de atendimento.") : null;
 
 const ICONES = [Gota, Bolhas, Sinal];
@@ -285,13 +286,16 @@ export default function Pagina() {
       </main>
 
       <footer className="border-t border-linha bg-fundo">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-12 text-center sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 pb-28 pt-12 text-center sm:px-6 md:pb-12">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={130} height={48} className="h-10 w-auto" />
           <ul className="flex flex-col items-center gap-3">
             {[
               { href: ENDERECO.link, icone: <MapPin className="size-5 shrink-0 text-vermelho" aria-hidden />, texto: ENDERECO.texto, fora: true },
               { href: TELEFONE.link, icone: <Phone className="size-5 shrink-0 text-azul" aria-hidden />, texto: TELEFONE.texto, fora: false },
+              ...(LINK_WHATSAPP
+                ? [{ href: LINK_WHATSAPP, icone: <IconeWhatsapp className="size-5 shrink-0 text-verde" />, texto: `WhatsApp ${NUMERO_BOTAO === WHATSAPP_ATENDIMENTO.numero ? WHATSAPP_ATENDIMENTO.texto : formatarWhatsapp(NUMERO_BOTAO)}`, fora: true }]
+                : []),
               { href: INSTAGRAM.link, icone: <IconeInstagram className="size-5 shrink-0" />, texto: INSTAGRAM.usuario, fora: true },
             ].map((l) => (
               <li key={l.href}>
@@ -312,7 +316,7 @@ export default function Pagina() {
         </div>
       </footer>
 
-      {/* Botão fixo de WhatsApp: sem número definido, leva ao formulário. */}
+      {/* Botão fixo de WhatsApp (sem número, levaria ao formulário). */}
       <a
         href={LINK_WHATSAPP ?? "#formulario"}
         {...(LINK_WHATSAPP ? { target: "_blank", rel: "noopener" } : {})}

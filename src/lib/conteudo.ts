@@ -13,7 +13,7 @@ export const CONTEUDO_PROVISORIO = {
   motivosPerda: true,
   fotosEquipe: true,
   marca: true, // logo, cores e fontes: visual neutro até o material chegar
-  numeroBotaoWhatsapp: true,
+  numeroBotaoWhatsapp: false, // definido em 09/12/2026: WHATSAPP_ATENDIMENTO
 } as const;
 
 export const MARCA = "Analisa";
@@ -24,6 +24,8 @@ export const ENDERECO = {
   link: "https://www.google.com/maps/search/?api=1&query=Analisa+Rua+Joel+Campos+644+Centro+Oeiras+PI",
 };
 export const TELEFONE = { texto: "(89) 3462-1487", link: "tel:+558934621487" };
+/** WhatsApp do atendimento: botão do topo, botão flutuante e rodapé (NEXT_PUBLIC_WHATSAPP_BOTAO troca, se preenchida). */
+export const WHATSAPP_ATENDIMENTO = { numero: "5589994039196", texto: "(89) 99403-9196" };
 export const INSTAGRAM = { usuario: "@analisaoeiras", link: "https://www.instagram.com/analisaoeiras/" };
 
 export const OFERTA = {
