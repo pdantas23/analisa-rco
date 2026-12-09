@@ -106,11 +106,11 @@ export const QUEM_SOMOS =
 
 /**
  * Convênios. `logo` é o arquivo em public/convenios (tirado do site oficial de cada um).
- * IASPI e CAMED ainda sem logo em boa qualidade: aparecem pelo nome até chegar o arquivo.
+ * IASPI e CAMED: arquivos enviados pelo Philip em 09/12/2026. Sem logo, o convênio aparece pelo nome.
  */
 export const CONVENIOS: { nome: string; logo: string | null }[] = [
-  { nome: "IASPI", logo: null },
-  { nome: "CAMED", logo: null },
+  { nome: "IASPI", logo: "/convenios/iaspi.png" },
+  { nome: "CAMED", logo: "/convenios/camed.png" },
   { nome: "GEAP", logo: "/convenios/geap.svg" },
   { nome: "Unimed", logo: "/convenios/unimed.svg" },
   { nome: "CAPESESP", logo: "/convenios/capesesp.png" },
