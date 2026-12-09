@@ -9,7 +9,7 @@ const fonteTitulo = Sora({ variable: "--fonte-titulo", subsets: ["latin"], weigh
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3600"),
-  title: "Analisa, laboratório e clínica | Oeiras (PI)",
+  title: "Analisa | Laboratório e Clínica",
   description: "Exames laboratoriais e consultas em Oeiras desde 1999. Deixe seu contato e a Analisa chama você no WhatsApp.",
   openGraph: {
     title: "Analisa, laboratório e clínica",
