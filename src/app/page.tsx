@@ -175,7 +175,7 @@ export default function Pagina() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <p className="rotulo">Quem somos</p>
             <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Mais de 25 anos cuidando de Oeiras e região</h2>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-tinta-2">{QUEM_SOMOS}</p>
+            <p lang="pt-BR" className="mt-6 max-w-3xl text-justify text-lg leading-relaxed text-tinta-2 hyphens-auto">{QUEM_SOMOS}</p>
           </div>
         </section>
 
