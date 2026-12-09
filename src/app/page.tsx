@@ -294,7 +294,7 @@ export default function Pagina() {
               { href: ENDERECO.link, icone: <MapPin className="size-5 shrink-0 text-vermelho" aria-hidden />, texto: ENDERECO.texto, fora: true },
               { href: TELEFONE.link, icone: <Phone className="size-5 shrink-0 text-azul" aria-hidden />, texto: TELEFONE.texto, fora: false },
               ...(LINK_WHATSAPP
-                ? [{ href: LINK_WHATSAPP, icone: <IconeWhatsapp className="size-5 shrink-0 text-verde" />, texto: `WhatsApp ${NUMERO_BOTAO === WHATSAPP_ATENDIMENTO.numero ? WHATSAPP_ATENDIMENTO.texto : formatarWhatsapp(NUMERO_BOTAO)}`, fora: true }]
+                ? [{ href: LINK_WHATSAPP, icone: <IconeWhatsapp className="size-5 shrink-0 text-verde" />, texto: `${NUMERO_BOTAO === WHATSAPP_ATENDIMENTO.numero ? WHATSAPP_ATENDIMENTO.texto : formatarWhatsapp(NUMERO_BOTAO)}`, fora: true }]
                 : []),
               { href: INSTAGRAM.link, icone: <IconeInstagram className="size-5 shrink-0" />, texto: INSTAGRAM.usuario, fora: true },
             ].map((l) => (
