@@ -173,11 +173,9 @@ export default function Pagina() {
         {/* Quem somos */}
         <section id="quem-somos" className="scroll-mt-4 bg-fundo py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-3xl">
-              <p className="rotulo">Quem somos</p>
-              <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Mais de 25 anos cuidando de Oeiras e região</h2>
-              <p className="mt-6 text-lg leading-relaxed text-tinta-2">{QUEM_SOMOS}</p>
-            </div>
+            <p className="rotulo">Quem somos</p>
+            <h2 className="mt-2 text-3xl font-extrabold text-marinho sm:text-4xl">Mais de 25 anos cuidando de Oeiras e região</h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-tinta-2">{QUEM_SOMOS}</p>
           </div>
         </section>
 
