@@ -306,19 +306,20 @@ export default function Pagina() {
       </main>
 
       <footer className="border-t border-linha bg-fundo">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 pb-28 pt-12 text-center sm:px-6 md:pb-12">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 pb-24 pt-8 text-center sm:px-6 md:gap-4 md:pb-12 md:pt-12">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={130} height={48} className="h-10 w-auto" />
-          <ul className="flex flex-col items-center gap-3">
+          <img src="/marca/logo-cor.svg" alt={NOME_COMPLETO} width={130} height={48} className="h-8 w-auto md:h-10" />
+          {/* No celular o endereço ocupa a linha toda e os contatos dividem as linhas de baixo */}
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2.5 text-sm md:flex-col md:items-center md:gap-3 md:text-base">
             {[
-              { href: ENDERECO.link, icone: <MapPin className="size-5 shrink-0 text-vermelho" aria-hidden />, texto: ENDERECO.texto, fora: true },
-              { href: TELEFONE.link, icone: <Phone className="size-5 shrink-0 text-azul" aria-hidden />, texto: TELEFONE.texto, fora: false },
+              { href: ENDERECO.link, icone: <MapPin className="size-4 shrink-0 text-vermelho md:size-5" aria-hidden />, texto: ENDERECO.texto, fora: true },
+              { href: TELEFONE.link, icone: <Phone className="size-4 shrink-0 text-azul md:size-5" aria-hidden />, texto: TELEFONE.texto, fora: false },
               ...(LINK_WHATSAPP
-                ? [{ href: LINK_WHATSAPP, icone: <IconeWhatsapp className="size-5 shrink-0 text-verde" />, texto: `${NUMERO_BOTAO === WHATSAPP_ATENDIMENTO.numero ? WHATSAPP_ATENDIMENTO.texto : formatarWhatsapp(NUMERO_BOTAO)}`, fora: true }]
+                ? [{ href: LINK_WHATSAPP, icone: <IconeWhatsapp className="size-4 shrink-0 text-verde md:size-5" />, texto: `${NUMERO_BOTAO === WHATSAPP_ATENDIMENTO.numero ? WHATSAPP_ATENDIMENTO.texto : formatarWhatsapp(NUMERO_BOTAO)}`, fora: true }]
                 : []),
-              { href: INSTAGRAM.link, icone: <IconeInstagram className="size-5 shrink-0" />, texto: INSTAGRAM.usuario, fora: true },
-            ].map((l) => (
-              <li key={l.href}>
+              { href: INSTAGRAM.link, icone: <IconeInstagram className="size-4 shrink-0 md:size-5" />, texto: INSTAGRAM.usuario, fora: true },
+            ].map((l, i) => (
+              <li key={l.href} className={i === 0 ? "basis-full md:basis-auto" : undefined}>
                 <a
                   href={l.href}
                   {...(l.fora ? { target: "_blank", rel: "noopener" } : {})}
@@ -330,7 +331,7 @@ export default function Pagina() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 border-t border-linha pt-6 text-sm text-tinta-3">
+          <p className="mt-2 w-full border-t border-linha pt-4 text-xs text-tinta-3 md:mt-4 md:pt-6 md:text-sm">
             © {new Date().getFullYear()} {NOME_COMPLETO}. Todos os direitos reservados.
           </p>
         </div>
